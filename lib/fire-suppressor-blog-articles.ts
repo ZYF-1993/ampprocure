@@ -70,7 +70,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
 <div class="blueprint-canvas">
 <img alt="Four housing outlines in a row show a tall vented DIN-rail unit, a shallow round disc, a shallow square box, and a compact rail module with terminal openings." decoding="async" height="1080" loading="lazy" src="/optimized/display/images/blog/a1-form-factors-overview-16x9.webp" width="1920"/>
 </div>
-<figcaption>Figure 1: Four poster-visible hot aerosol fire suppression device housing geometries—tall DIN-rail, round disc, square box, and terminal-equipped rail module (poster-visible form factors, specifications pending verification). The diagram contains no unverified model dimensions.</figcaption>
+<figcaption>Figure 2: Four poster-visible hot aerosol fire suppression device housing geometries—tall DIN-rail, round disc, square box, and terminal-equipped rail module (poster-visible form factors, specifications pending verification). The diagram contains no unverified model dimensions.</figcaption>
 </figure><hr class="my-6 border-gray-200"/>
 <h2 class="mt-8 mb-3 text-xl font-bold text-gray-900 scroll-mt-20" id="3-din-rail-housings-utilizing-existing-rail-channels">3. DIN-Rail Housings: Utilizing Existing Rail Channels</h2>
 <p class="mb-4 text-sm leading-7 text-gray-600">For distribution boards, control panels, and modular combiner boxes that already incorporate horizontal mounting rails, a DIN-rail housing aligns directly with existing panel-building workflows. On the current UPprocure DIN-rail category page, DIN-rail hot aerosol fire suppression devices are listed for <strong class="font-semibold text-gray-800">standard 35mm DIN rail mounting</strong> <span class="review-marker">[Published on the current site, pending human review]</span>. This published mounting reference applies strictly to the DIN-rail category and should not be assumed for other housing shapes.</p>
@@ -134,7 +134,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
 <div class="blueprint-canvas">
 <img alt="Three mounting questions screen rail capacity, flat mounting geometry, and signal or terminal wiring before a housing is chosen." decoding="async" height="1200" loading="lazy" src="/optimized/display/images/blog/a1-mounting-space-decision-flow-4x3.webp" width="1600"/>
 </div>
-<figcaption>Figure 2: Pre-sizing engineering decision flow for screening hot aerosol fire suppression device form factors by cabinet mounting geometry and wiring evaluation needs. 35mm DIN rail is published on the current site category page and is pending human review. The diagram contains no unverified model dimensions.</figcaption>
+<figcaption>Figure 4: Pre-sizing engineering decision flow for screening hot aerosol fire suppression device form factors by cabinet mounting geometry and wiring evaluation needs. 35mm DIN rail is published on the current site category page and is pending human review. The diagram contains no unverified model dimensions.</figcaption>
 </figure><hr class="my-6 border-gray-200"/>
 <h2 class="mt-8 mb-3 text-xl font-bold text-gray-900 scroll-mt-20" id="7-pre-rfq-technical-confirmation-checklist">7. Pre-RFQ Technical Confirmation Checklist</h2>
 <p class="mb-4 text-sm leading-7 text-gray-600">Once your team has narrowed the target form factor by mounting geometry, attach the following verification checklist to your supplier inquiry. Request formal datasheets, dimensional drawings, and written confirmation before locking your enclosure BOM:</p>
@@ -185,7 +185,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
       description: "A practical incoming inspection guide for verifying nameplates, housing markings, lot traceability, and shipping documents on hot aerosol fire suppression devices.",
       author: "UPprocure Engineering Team",
       wordCount: 2278,
-      heroCaption: "Figure 5. Check the outer carton, compare the nameplate with the purchase order, inspect marking legibility, and review the documents before archiving or quarantining the lot. The diagram contains no unverified model dimensions.",
+      heroCaption: "Figure 1. Check the outer carton, compare the nameplate with the purchase order, inspect marking legibility, and review the documents before archiving or quarantining the lot. The diagram contains no unverified model dimensions.",
       heroImageAspect: "16:9",
       ogImage: {"src": "/optimized/display/images/blog/a2-receiving-verification-flow-16x9.webp", "alt": "Five receiving checks proceed from carton inspection to nameplate comparison, legibility, document review, and lot archiving or quarantine."},
       ogImageDimensions: {"width": 1920, "height": 1080},
@@ -203,7 +203,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
 <div class="blueprint-canvas">
 <img alt="Five receiving checks proceed from carton inspection to nameplate comparison, legibility, document review, and lot archiving or quarantine." decoding="async" height="1080" loading="lazy" src="/optimized/display/images/blog/a2-receiving-verification-flow-16x9.webp" width="1920"/>
 </div>
-<figcaption>Figure 5. Check the outer carton, compare the nameplate with the purchase order, inspect marking legibility, and review the documents before archiving or quarantining the lot. The diagram contains no unverified model dimensions.</figcaption>
+<figcaption>Figure 2. Check the outer carton, compare the nameplate with the purchase order, inspect marking legibility, and review the documents before archiving or quarantining the lot. The diagram contains no unverified model dimensions.</figcaption>
 </figure><hr class="my-6 border-gray-200"/>
 <h2 class="mt-8 mb-3 text-xl font-bold text-gray-900 scroll-mt-20" id="2-standardizing-nameplate-field-checks-against-purchase-orders">2. Standardizing Nameplate Field Checks Against Purchase Orders</h2>
 <p class="mb-4 text-sm leading-7 text-gray-600">A common receiving gap occurs when inspectors verify outer carton counts but skip comparing individual housing nameplates against the PO line items. Because hot aerosol fire suppression devices can be supplied in different housing formats depending on the product line, IQC staff should never assume that parameters from one catalog page or housing style apply to another. Every field should be verified against the exact PO specification and written supplier datasheet for that shipment.</p>
@@ -220,7 +220,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
 <div class="blueprint-canvas">
 <img alt="A generic housing nameplate groups five inspection fields for model code, lot or date, manufacturer information, operating parameters, and warnings." decoding="async" height="1200" loading="lazy" src="/optimized/display/images/blog/a2-nameplate-field-frame-4x3.webp" width="1600"/>
 </div>
-<figcaption>Figure 4. During receiving inspection, locate the model code, lot or date, manufacturer information, operating parameters, and warning and handling information on the nameplate. The diagram contains no unverified model dimensions.</figcaption>
+<figcaption>Figure 3. During receiving inspection, locate the model code, lot or date, manufacturer information, operating parameters, and warning and handling information on the nameplate. The diagram contains no unverified model dimensions.</figcaption>
 </figure><hr class="my-6 border-gray-200"/>
 <h2 class="mt-8 mb-3 text-xl font-bold text-gray-900 scroll-mt-20" id="3-marking-legibility-and-durability-neutral-questions-for-suppliers">3. Marking Legibility and Durability: Neutral Questions for Suppliers</h2>
 <p class="mb-4 text-sm leading-7 text-gray-600">In industrial electrical manufacturing, housing markings are commonly applied through either direct printing onto the enclosure surface or applied labels designed for industrial environments. Both methods are widely used across switchgear and fire defense components, and neither approach should be dismissed or preferred based on assumptions alone. What matters during IQC is whether the specific marking method used on the delivered lot is legible on arrival and supported by durability evidence suitable for the target cabinet environment.</p>
@@ -252,7 +252,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
 <div class="blueprint-canvas">
 <img alt="Four folder icons identify the conformity file, test report, safety data sheet, and dangerous-goods transport classification." decoding="async" height="1600" loading="lazy" src="/optimized/display/images/blog/a2-document-pack-structure-1x1.webp" width="1600"/>
 </div>
-<figcaption>Figure 6. Check the incoming document pack for applicable conformity files, test reports, a safety data sheet, and dangerous-goods transport classification. The current site category page lists these document categories, which are pending human review. The diagram contains no unverified model dimensions.</figcaption>
+<figcaption>Figure 4. Check the incoming document pack for applicable conformity files, test reports, a safety data sheet, and dangerous-goods transport classification. The current site category page lists these document categories, which are pending human review. The diagram contains no unverified model dimensions.</figcaption>
 </figure><hr class="my-6 border-gray-200"/>
 <h2 class="mt-8 mb-3 text-xl font-bold text-gray-900 scroll-mt-20" id="6-lot-traceability-photo-evidence-and-nonconformance-quarantine">6. Lot Traceability, Photo Evidence, and Nonconformance Quarantine</h2>
 <p class="mb-4 text-sm leading-7 text-gray-600">If a field issue, regulatory audit, or warranty inquiry arises months after installation, receiving records are the primary link between an installed cabinet and the original shipment. A disciplined documentation routine protects both the importer and the end project.</p>
@@ -450,7 +450,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
       description: "A practical engineering guide for panel builders and OEM integrators on documenting hot aerosol fire suppression devices across controlled BOMs, panel layouts, schematics, exterior signage, shipping disclosures, and O&M handover packs.",
       author: "UPprocure Engineering Team",
       wordCount: 2110,
-      heroCaption: "Figure 8. Carry controlled bill-of-materials fields through panel layouts and schematic terminal verification to cabinet door signage and the owner’s handover pack. The diagram contains no unverified model dimensions.",
+      heroCaption: "Figure 1. Carry controlled bill-of-materials fields through panel layouts and schematic terminal verification to cabinet door signage and the owner’s handover pack. The diagram contains no unverified model dimensions.",
       heroImageAspect: "16:9",
       ogImage: {"src": "/optimized/display/images/blog/a3-oem-data-flow-16x9.webp", "alt": "Arrows link the controlled bill of materials to the layout and schematic, cabinet door signage, and owner handover pack."},
       ogImageDimensions: {"width": 1920, "height": 1080},
@@ -514,7 +514,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
 <div class="blueprint-canvas">
 <img alt="Arrows link the controlled bill of materials to the layout and schematic, cabinet door signage, and owner handover pack." decoding="async" height="1080" loading="lazy" src="/optimized/display/images/blog/a3-oem-data-flow-16x9.webp" width="1920"/>
 </div>
-<figcaption>Figure 8. Carry controlled bill-of-materials fields through panel layouts and schematic terminal verification to cabinet door signage and the owner’s handover pack. The diagram contains no unverified model dimensions.</figcaption>
+<figcaption>Figure 2. Carry controlled bill-of-materials fields through panel layouts and schematic terminal verification to cabinet door signage and the owner’s handover pack. The diagram contains no unverified model dimensions.</figcaption>
 </figure><hr class="my-6 border-gray-200"/>
 <h2 class="mt-8 mb-3 text-xl font-bold text-gray-900 scroll-mt-20" id="3-panel-layout-drawings-clearance-and-thermal-zones-to-confirm-with-suppliers">3. Panel Layout Drawings: Clearance and Thermal Zones to Confirm with Suppliers</h2>
 <p class="mb-4 text-sm leading-7 text-gray-600">On the General Arrangement (GA) and internal panel layout drawings, the hot aerosol fire suppression device should be drawn to its confirmed physical envelope with explicit graphical indicators for installation orientation and discharge clearance.</p>
@@ -530,7 +530,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
 <div class="blueprint-canvas">
 <img alt="A dashed rectangle marks the clearance area to confirm against the manual for a device inside a cabinet." decoding="async" height="1200" loading="lazy" src="/optimized/display/images/blog/a3-cabinet-clearance-zones-4x3.webp" width="1600"/>
 </div>
-<figcaption>Figure 7. Mark the device clearance zone on the cabinet layout and confirm the required distance against the supplier’s controlled manual. The diagram contains no unverified model dimensions.</figcaption>
+<figcaption>Figure 3. Mark the device clearance zone on the cabinet layout and confirm the required distance against the supplier’s controlled manual. The diagram contains no unverified model dimensions.</figcaption>
 </figure><hr class="my-6 border-gray-200"/>
 <h2 class="mt-8 mb-3 text-xl font-bold text-gray-900 scroll-mt-20" id="4-auxiliary-wiring-and-monitoring-interfaces-verify-before-schematic-freeze">4. Auxiliary Wiring and Monitoring Interfaces: Verify Before Schematic Freeze</h2>
 <p class="mb-4 text-sm leading-7 text-gray-600">Not every hot aerosol fire suppression device connects to the panel's control circuit. Electrical engineers must distinguish early in the design phase between:</p>
@@ -557,7 +557,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
 <div class="blueprint-canvas">
 <img alt="A sign outline on the cabinet door contains a warning triangle and blank lines for a future message." decoding="async" height="1600" loading="lazy" src="/optimized/display/images/blog/a3-door-signage-position-3x4.webp" width="1200"/>
 </div>
-<figcaption>Figure 9. The cabinet door drawing identifies a suggested location for the device warning sign. Confirm the wording and placement during engineering review. The diagram contains no unverified model dimensions.</figcaption>
+<figcaption>Figure 4. The cabinet door drawing identifies a suggested location for the device warning sign. Confirm the wording and placement during engineering review. The diagram contains no unverified model dimensions.</figcaption>
 </figure><hr class="my-6 border-gray-200"/>
 <h2 class="mt-8 mb-3 text-xl font-bold text-gray-900 scroll-mt-20" id="6-o-m-manual-sections-routine-visual-checks-service-life-tracking-and-post-discharge-handling">6. O&amp;M Manual Sections: Routine Visual Checks, Service Life Tracking, and Post-Discharge Handling</h2>
 <p class="mb-4 text-sm leading-7 text-gray-600">An OEM O&amp;M manual should give the end owner's maintenance team clear, model-specific procedures rather than generic marketing assurances. Organize the fire defense chapter into three modular subsections with explicit verification gates:</p>
@@ -651,7 +651,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
       description: "An engineering layout guide for Φ22mm multi-button control stations covering functional zoning, clearance planning, operator reading flow, legend hierarchy, and pre-drilling checks.",
       author: "UPprocure Engineering Team",
       wordCount: 1927,
-      heroCaption: "Figure 11. Grouping operators by function gives the control station a visible operating sequence and keeps the emergency stop distinct. The diagram contains no unverified model dimensions.",
+      heroCaption: "Figure 1. Grouping operators by function gives the control station a visible operating sequence and keeps the emergency stop distinct. The diagram contains no unverified model dimensions.",
       heroImageAspect: "16:9",
       ogImage: {"src": "/optimized/display/images/blog/b1-cluttered-vs-grouped-layout-16x9.webp", "alt": "Two control panels compare scattered operators with controls grouped by function and linked in operating sequence."},
       ogImageDimensions: {"width": 1920, "height": 1080},
@@ -710,7 +710,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
 <div class="blueprint-canvas">
 <img alt="Four labeled panel zones separate the emergency stop, start and stop buttons, mode selector, and status indicator." decoding="async" height="1200" loading="lazy" src="/optimized/display/images/blog/b1-functional-zoning-4x3.webp" width="1600"/>
 </div>
-<figcaption>Figure 10. Isolate the emergency stop and group the remaining controls by start and stop operation, mode selection, and status indication. The diagram contains no unverified model dimensions.</figcaption>
+<figcaption>Figure 2. Isolate the emergency stop and group the remaining controls by start and stop operation, mode selection, and status indication. The diagram contains no unverified model dimensions.</figcaption>
 </figure><hr class="my-6 border-gray-200"/>
 <h2 class="mt-8 mb-3 text-xl font-bold text-gray-900 scroll-mt-20" id="3-centerline-spacing-gloved-hand-clearance-and-lockout-accessory-margins">3. Centerline Spacing, Gloved-Hand Clearance, and Lockout Accessory Margins</h2>
 <p class="mb-4 text-sm leading-7 text-gray-600">Even a well-zoned layout fails if the center-to-center spacing between Φ22mm cutouts is too tight for real hands and front-panel accessories. Designers often check only the nominal Φ22mm mounting hole diameter and overlook the larger front-bezel envelope and rear contact-block footprint.</p>
@@ -733,7 +733,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
 <div class="blueprint-canvas">
 <img alt="Two control panels compare scattered operators with controls grouped by function and linked in operating sequence." decoding="async" height="1080" loading="lazy" src="/optimized/display/images/blog/b1-cluttered-vs-grouped-layout-16x9.webp" width="1920"/>
 </div>
-<figcaption>Figure 11. Grouping operators by function gives the control station a visible operating sequence and keeps the emergency stop distinct. The diagram contains no unverified model dimensions.</figcaption>
+<figcaption>Figure 3. Grouping operators by function gives the control station a visible operating sequence and keeps the emergency stop distinct. The diagram contains no unverified model dimensions.</figcaption>
 </figure><hr class="my-6 border-gray-200"/>
 <h2 class="mt-8 mb-3 text-xl font-bold text-gray-900 scroll-mt-20" id="5-station-level-legend-hierarchy-zone-headers-vs-individual-legend-plates">5. Station-Level Legend Hierarchy: Zone Headers vs. Individual Legend Plates</h2>
 <p class="mb-4 text-sm leading-7 text-gray-600">Clear labeling is what turns a geometric grid into an unmistakable interface. On multi-button control stations, a common mistake is cramming the subsystem name, action verb, and state description onto a single tiny legend plate beneath each Φ22mm hole. The result is microscopic text that operators cannot read from arm's length.</p>
@@ -784,7 +784,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
       description: "A practical MRO guide for replacing 22mm push buttons in installed control panels: interchangeability checks, pre-removal wire labeling, spare-parts rationalization, and supplier RFQ confirmations.",
       author: "UPprocure Engineering Team",
       wordCount: 2226,
-      heroCaption: "Figure 12. Check the operator head, anti-rotation notch, rear fixing collar, and contact or lamp block when evaluating a 22mm push-button replacement. The diagram contains no unverified model dimensions.",
+      heroCaption: "Figure 1. Check the operator head, anti-rotation notch, rear fixing collar, and contact or lamp block when evaluating a 22mm push-button replacement. The diagram contains no unverified model dimensions.",
       heroImageAspect: "4:3",
       ogImage: {"src": "/optimized/display/images/blog/b2-modular-structure-exploded-4x3.webp", "alt": "An exploded view aligns a push-button head, a notched panel opening, a rear fixing ring, and a contact or lamp block."},
       ogImageDimensions: {"width": 1600, "height": 1200},
@@ -809,7 +809,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
 <div class="blueprint-canvas">
 <img alt="An exploded view aligns a push-button head, a notched panel opening, a rear fixing ring, and a contact or lamp block." decoding="async" height="1200" loading="lazy" src="/optimized/display/images/blog/b2-modular-structure-exploded-4x3.webp" width="1600"/>
 </div>
-<figcaption>Figure 12. Check the operator head, anti-rotation notch, rear fixing collar, and contact or lamp block when evaluating a 22mm push-button replacement. The diagram contains no unverified model dimensions.</figcaption>
+<figcaption>Figure 2. Check the operator head, anti-rotation notch, rear fixing collar, and contact or lamp block when evaluating a 22mm push-button replacement. The diagram contains no unverified model dimensions.</figcaption>
 </figure><hr class="my-6 border-gray-200"/>
 <h2 class="mt-8 mb-3 text-xl font-bold text-gray-900 scroll-mt-20" id="2-four-interchangeability-checks-22mm-cutout-anti-rotation-notch-panel-thickness-contact-code-and-lamp-supply">2. Four Interchangeability Checks: Φ22mm Cutout &amp; Anti-Rotation Notch, Panel Thickness, Contact Code, and Lamp Supply</h2>
 <p class="mb-4 text-sm leading-7 text-gray-600">Before ordering a replacement assembly, inspect the installed panel against four core mechanical and electrical dimensions. The UPprocure EB2M solutions page publishes specification fields covering Φ22mm mounting, <strong class="font-semibold text-gray-800">Type A / Type B</strong> operator/body styles, operator types (flush, mushroom head, emergency stop, key-operated, selector, and double-headed buttons), ratings, contact code, protection rating, color, and lamp voltage <span class="review-marker">[Published on the current solutions page, pending human review]</span>.</p>
@@ -873,7 +873,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
 <div class="blueprint-canvas">
 <img alt="Four maintenance steps cover documenting the original button, checking the cutout and components, confirming missing specifications, and verifying the complete replacement." decoding="async" height="1200" loading="lazy" src="/optimized/display/images/blog/b2-replacement-decision-tree-4x3.webp" width="1600"/>
 </div>
-<figcaption>Figure 13. After power isolation, document the original assembly, verify panel and component details, confirm undeclared items with the supplier, and function-check the complete replacement. The diagram contains no unverified model dimensions.</figcaption>
+<figcaption>Figure 3. After power isolation, document the original assembly, verify panel and component details, confirm undeclared items with the supplier, and function-check the complete replacement. The diagram contains no unverified model dimensions.</figcaption>
 </figure><hr class="my-6 border-gray-200"/>
 <h2 class="mt-8 mb-3 text-xl font-bold text-gray-900 scroll-mt-20" id="4-rationalizing-mro-spare-parts-kits">4. Rationalizing MRO Spare-Parts Kits</h2>
 <p class="mb-4 text-sm leading-7 text-gray-600">Maintenance storerooms frequently accumulate dozens of slow-moving push-button variants collected piecemeal from past machine repairs. Rationalizing Φ22mm spares reduces carrying cost and speeds up emergency changeovers without forcing engineers to gamble on incompatible parts.</p>
@@ -939,7 +939,7 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
       description: "Engineering selection and pre-RFQ checklist for standalone 22mm control station enclosures: hole count, operator clearance, internal depth, gasket and cable entry sealing, and empty-box vs. pre-assembled supply boundaries.",
       author: "UPprocure Engineering Team",
       wordCount: 2501,
-      heroCaption: "Figure 15. Compare one-hole, two-hole, and multi-hole control stations for clearance around adjacent operators, continuity of the lid gasket, and sealing at the cable gland. The diagram contains no unverified model dimensions.",
+      heroCaption: "Figure 1. Compare one-hole, two-hole, and multi-hole control stations for clearance around adjacent operators, continuity of the lid gasket, and sealing at the cable gland. The diagram contains no unverified model dimensions.",
       heroImageAspect: "16:9",
       ogImage: {"src": "/optimized/display/images/blog/b3-interference-sealing-check-16x9.webp", "alt": "One-, two-, and four-operator enclosures each show a continuous inset lid gasket clear of four corner screws, with red shroud and cable-gland accents."},
       ogImageDimensions: {"width": 1920, "height": 1080},
@@ -987,13 +987,13 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
 <li><strong class="font-semibold text-gray-800">Wire termination and bending radius clearance:</strong> Conductors entering rear-facing or side-facing screw/clamp terminals require room for ferrules, terminal screws, and a safe wire bending radius without forcing sharp kinks against the enclosure base <span class="review-marker">[Safety/electrical statement — pending human review]</span>.</li>
 <li><strong class="font-semibold text-gray-800">Base mounting boss and internal hardware allowance:</strong> Raised screw bosses, internal DIN-rail stubs, grounding terminal strips, or bottom-mounted cable gland locknuts reduce the effective clear depth directly beneath the contact blocks.</li>
 </ol>
-<p class="mb-4 text-sm leading-7 text-gray-600"><em>Figure 14 below illustrates this axial depth relationship and interference check conceptually.</em></p>
+<p class="mb-4 text-sm leading-7 text-gray-600"><em>Figure 2 below illustrates this axial depth relationship and interference check conceptually.</em></p>
 <hr class="my-6 border-gray-200"/>
 <figure class="blueprint-figure" id="figure-14">
 <div class="blueprint-canvas">
 <img alt="An enclosure section shows the operator projecting through the lid, the contact block below, and wire-bend space leading to a side cable entry." decoding="async" height="1200" loading="lazy" src="/optimized/display/images/blog/b3-enclosure-internal-depth-4x3.webp" width="1600"/>
 </div>
-<figcaption>Figure 14. Check enclosure depth from the lid to the base, allowing room for the operator projection, contact block, wire bend, and side cable entry. The diagram contains no unverified model dimensions.</figcaption>
+<figcaption>Figure 2. Check enclosure depth from the lid to the base, allowing room for the operator projection, contact block, wire bend, and side cable entry. The diagram contains no unverified model dimensions.</figcaption>
 </figure><hr class="my-6 border-gray-200"/>
 <h2 class="mt-8 mb-3 text-xl font-bold text-gray-900 scroll-mt-20" id="4-enclosure-housing-material-lid-gasket-and-cable-entry-sealing-alignment">4. Enclosure Housing Material, Lid Gasket, and Cable Entry Sealing Alignment</h2>
 <p class="mb-4 text-sm leading-7 text-gray-600">Field control stations rarely fail because a single operator bezel leaks on its own. They fail at the <strong class="font-semibold text-gray-800">weakest link</strong> of the assembled enclosure system <span class="review-marker">[Safety/electrical statement — pending human review]</span>.</p>
@@ -1010,13 +1010,13 @@ export const FIRE_SUPPRESSOR_BLOG_ARTICLES = [
 <li><strong class="font-semibold text-gray-800">Cable entry glands and blanking plugs:</strong> An unsealed knockout, an undersized cable inside an oversized gland, or a missing sealing washer at the cable entry thread immediately defeats the sealing performance of the box. Unused knockouts or unused Φ22mm operator holes must be closed with properly matched sealing plugs <span class="review-marker">[Safety/electrical statement — pending human review]</span>.</li>
 <li><strong class="font-semibold text-gray-800">Mounting screw penetrations:</strong> If the box is mounted by drilling through the inside of the rear wall rather than using external mounting lugs or sealed blind holes, every mounting bolt becomes a potential moisture and dust path <span class="review-marker">[Safety/electrical statement — pending human review]</span>.</li>
 </ul>
-<p class="mb-4 text-sm leading-7 text-gray-600"><em>Figure 15 below summarizes exterior operator clearance and system-level sealing check points across 1-hole, 2-hole, and multi-hole 22mm control stations.</em></p>
+<p class="mb-4 text-sm leading-7 text-gray-600"><em>Figure 3 below summarizes exterior operator clearance and system-level sealing check points across 1-hole, 2-hole, and multi-hole 22mm control stations.</em></p>
 <hr class="my-6 border-gray-200"/>
 <figure class="blueprint-figure" id="figure-15">
 <div class="blueprint-canvas">
 <img alt="One-, two-, and four-operator enclosures each show a continuous inset lid gasket clear of four corner screws, with red shroud and cable-gland accents." decoding="async" height="1080" loading="lazy" src="/optimized/display/images/blog/b3-interference-sealing-check-16x9.webp" width="1920"/>
 </div>
-<figcaption>Figure 15. Compare one-hole, two-hole, and multi-hole control stations for clearance around adjacent operators, continuity of the lid gasket, and sealing at the cable gland. The diagram contains no unverified model dimensions.</figcaption>
+<figcaption>Figure 3. Compare one-hole, two-hole, and multi-hole control stations for clearance around adjacent operators, continuity of the lid gasket, and sealing at the cable gland. The diagram contains no unverified model dimensions.</figcaption>
 </figure><hr class="my-6 border-gray-200"/>
 <h2 class="mt-8 mb-3 text-xl font-bold text-gray-900 scroll-mt-20" id="5-surface-mounting-vibration-and-mechanical-impact-defense">5. Surface Mounting, Vibration, and Mechanical Impact Defense</h2>
 <p class="mb-4 text-sm leading-7 text-gray-600">Standalone control stations are mounted directly on machine frames, conveyor side rails, columns, or walls—locations exposed to continuous vibration, cable tug, and accidental mechanical impact.</p>
