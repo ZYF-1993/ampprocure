@@ -8,6 +8,7 @@ type RelatedResourcesProps = {
   products?: readonly CatalogProduct[]
   posts?: readonly BlogPost[]
   showSolutions?: boolean
+  showPostDescriptions?: boolean
   productHeading?: string
   postHeading?: string
 }
@@ -16,6 +17,7 @@ export default function RelatedResources({
   products = [],
   posts = [],
   showSolutions = false,
+  showPostDescriptions = true,
   productHeading = 'Related products',
   postHeading = 'Related articles',
 }: RelatedResourcesProps) {
@@ -88,7 +90,9 @@ export default function RelatedResources({
                 <li key={post.slug}>
                   <Link href={`/blog/${post.slug}`} className="block h-full rounded-xl border border-slate-200 bg-white p-4 hover:border-green-300">
                     <span className="text-sm font-semibold leading-snug text-slate-900">{post.title}</span>
-                    <span className="mt-2 block line-clamp-3 text-xs leading-5 text-slate-600">{post.description}</span>
+                    {showPostDescriptions && (
+                      <span className="mt-2 block line-clamp-3 text-xs leading-5 text-slate-600">{post.description}</span>
+                    )}
                   </Link>
                 </li>
               ))}

@@ -7,17 +7,22 @@ type Crumb = {
   path?: string
 }
 
-export default function Breadcrumbs({ items, tone = 'default' }: { items: readonly Crumb[]; tone?: 'default' | 'inverse' }) {
-  const jsonLd = breadcrumbJsonLd(
-    items.map((item) => ({
-      name: item.name,
-      path: item.path ?? item.href ?? '/',
-    })),
-  )
+export default function Breadcrumbs({
+  items,
+  tone = 'default',
+  structuredData = true,
+}: {
+  items: readonly Crumb[]
+  tone?: 'default' | 'inverse'
+  structuredData?: boolean
+}) {
+  const jsonLd = structuredData
+    ? breadcrumbJsonLd(items.map((item) => ({ name: item.name, path: item.path ?? item.href ?? '/' })))
+    : null
 
   return (
     <nav aria-label="Breadcrumb" className={`text-sm ${tone === 'inverse' ? 'text-slate-200' : 'text-gray-600'}`}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />
+      {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }} />}
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {items.map((item, index) => {
           const last = index === items.length - 1
