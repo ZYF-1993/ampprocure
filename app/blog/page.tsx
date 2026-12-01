@@ -1,7 +1,7 @@
 ﻿import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import OptimizedImage from '@/components/OptimizedImage'
-import { BLOG_POSTS, BLOG_TAGS } from '@/lib/blog-posts'
+import { BLOG_POSTS, BLOG_TAGS, FIRE_SUPPRESSOR_BLOG_POSTS } from '@/lib/blog-posts'
 import { absoluteOptimizedSrc } from '@/lib/optimized-image'
 import { buildPageMetadata, jsonLdScript } from '@/lib/seo'
 import { DEFAULT_KEYWORDS, SITE_URL } from '@/lib/site-config'
@@ -14,7 +14,9 @@ export const metadata = buildPageMetadata({
   keywords: [...DEFAULT_KEYWORDS, ...BLOG_TAGS],
 })
 
-const posts = [...BLOG_POSTS].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+const posts = [...BLOG_POSTS, ...FIRE_SUPPRESSOR_BLOG_POSTS].sort(
+  (a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt),
+)
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat('en-US', {

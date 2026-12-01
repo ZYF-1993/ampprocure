@@ -1,6 +1,7 @@
 ﻿import type { BlogFaq } from '@/lib/blog-posts'
 import { EB2M_ARTICLES } from '@/lib/eb2m-blog-articles'
 import { EB2M_PROCUREMENT_ARTICLES } from '@/lib/eb2m-procurement-blog-articles'
+import { FIRE_SUPPRESSOR_BLOG_ARTICLES } from '@/lib/fire-suppressor-blog-articles'
 
 export type BlogDetailContent = {
   title: string
@@ -12,7 +13,9 @@ export type BlogDetailContent = {
   closingHtml?: string
   sourcesHtml?: string
   heroCaption?: string
+  heroImageAspect?: '16:9' | '4:3'
   faq?: readonly BlogFaq[]
+  relatedPostSlugs?: readonly string[]
   ogImage?: { src: string; alt: string }
   ogImageDimensions?: { width: number; height: number }
   quoteDocumentation?: string
@@ -20,7 +23,38 @@ export type BlogDetailContent = {
   ctaVariant?: 'ce-rohs'
 }
 
+const previewRelatedPostSlugs: Readonly<Record<string, readonly string[]>> = {
+  'hot-aerosol-fire-suppression-device-form-factors-din-rail-round-square': [
+    'what-is-din-rail-aerosol-fire-extinguisher-technical-guide',
+    'how-to-size-din-rail-aerosol-fire-extinguisher-calculation-guide',
+  ],
+  'hot-aerosol-fire-suppression-device-nameplate-labeling-receiving-check': [
+    'din-rail-aerosol-fire-extinguisher-specifications',
+    'din-rail-aerosol-fire-extinguisher-buyers-checklist-2026',
+  ],
+  'hot-aerosol-fire-suppression-device-oem-panel-integration-documentation': [
+    'what-is-din-rail-aerosol-fire-extinguisher-technical-guide',
+    'din-rail-aerosol-fire-extinguisher-specifications',
+  ],
+  '22mm-control-station-layout-grouping-spacing': [
+    '22mm-double-push-button-symbol-marked-flush-guide',
+    '22mm-emergency-stop-button-twist-release-guide',
+  ],
+  '22mm-push-button-replacement-retrofit-spare-parts': [
+    'eb2m-22mm-push-button-part-number-rfq-checklist',
+    '22mm-illuminated-push-button-voltage-color-guide',
+  ],
+  '22mm-control-station-enclosure-selection-depth-sealing': [
+    '22mm-push-button-switch-wiring-installation-guide',
+    '22mm-push-button-ip40-ip65-industrial-applications',
+  ],
+}
+
 export const BLOG_DETAIL_CONTENT: Readonly<Record<string, BlogDetailContent>> = {
+  ...Object.fromEntries(FIRE_SUPPRESSOR_BLOG_ARTICLES.map(({ post, detail }) => [
+    post.slug,
+    { ...detail, relatedPostSlugs: previewRelatedPostSlugs[post.slug] },
+  ])),
   ...Object.fromEntries(EB2M_PROCUREMENT_ARTICLES.map(({ post, detail }) => [post.slug, detail])),
   ...Object.fromEntries(EB2M_ARTICLES.map(({ post, detail }) => [post.slug, detail])),
   "how-to-choose-22mm-push-button-switch": {

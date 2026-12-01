@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import RelatedResources from '@/components/RelatedResources'
 import { BLOG_DETAIL_CONTENT } from '@/lib/blog-detail-content'
-import { BLOG_POSTS } from '@/lib/blog-posts'
+import { BLOG_POSTS, FIRE_SUPPRESSOR_BLOG_POSTS } from '@/lib/blog-posts'
 import { getRelatedBlogPosts, getRelatedProductsForBlog } from '@/lib/internal-links'
 import { absoluteUrl, jsonLdScript, truncateSeoText } from '@/lib/seo'
 import { getSeoOverride } from '@/lib/seo-overrides'
@@ -27,12 +27,16 @@ function formatDate(value: string) {
 }
 
 export function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({ slug: post.slug }))
+  return [...BLOG_POSTS, ...FIRE_SUPPRESSOR_BLOG_POSTS].map((post) => ({ slug: post.slug }))
+}
+
+function getArticlePost(slug: string) {
+  return getBlogBySlug(slug) ?? FIRE_SUPPRESSOR_BLOG_POSTS.find((post) => post.slug === slug)
 }
 
 export async function generateMetadata({ params }: BlogDetailPageProps): Promise<Metadata> {
   const { slug } = await params
-  const post = getBlogBySlug(slug)
+  const post = getArticlePost(slug)
   const detail = BLOG_DETAIL_CONTENT[slug]
 
   if (!post) {
@@ -43,7 +47,8 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
   }
 
   const override = getSeoOverride(`/blog/${post.slug}`)
-  const title = override?.title ?? truncateSeoText(detail?.metaTitle || post.title, 57)
+  const metaTitle = detail?.metaTitle || post.title
+  const title = override?.title ?? (detail?.heroImageAspect ? metaTitle : truncateSeoText(metaTitle, 57))
   const description = override?.description ?? (detail?.description || post.description)
   // An explicit override is the full <title>; generated titles get the site-name template.
   // Open Graph and Twitter use the same full title as the rendered <title>.
@@ -88,19 +93,28 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
 
 export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const { slug } = await params
-  const post = getBlogBySlug(slug)
+  const post = getArticlePost(slug)
   const detail = BLOG_DETAIL_CONTENT[slug]
 
   if (!post || !detail) {
     notFound()
   }
 
+  const isBlueprintArticle = Boolean(detail.heroImageAspect)
   const ceRohsOnly = detail.ctaVariant === 'ce-rohs'
-  const faq = detail.faq ?? (post.faq.length >= 3 ? post.faq : [])
+  const showTemplatePromo = !isBlueprintArticle && !detail.closingHtml
+  const faq = detail.faq ?? (!isBlueprintArticle && post.faq.length >= 3 ? post.faq : [])
   const HeroContainer = detail.heroCaption ? 'figure' : 'div'
-  const relatedPosts = getRelatedBlogPosts(post.slug)
+  const heroAspectClass = detail.heroImageAspect === '4:3'
+    ? 'aspect-[4/3]'
+    : detail.heroImageAspect === '16:9' || detail.ogImage
+      ? 'aspect-video'
+      : 'aspect-[1200/650]'
+  const relatedPosts = detail.relatedPostSlugs
+    ? detail.relatedPostSlugs.map(getBlogBySlug).filter((relatedPost) => relatedPost !== null)
+    : getRelatedBlogPosts(post.slug)
   // EB2M posts: skip the featured-product fallback (unrelated PV / aerosol items) and link the 22mm solution page instead.
-  const featuredProducts = ceRohsOnly || detail.closingHtml ? [] : getRelatedProductsForBlog(post.tags)
+  const featuredProducts = showTemplatePromo && !ceRohsOnly ? getRelatedProductsForBlog(post.tags) : []
   const productCategoryHref = post.tags.includes('PV Combiner Box')
     ? '/categories/pv-combiner-box'
     : post.tags.some((tag) => tag.toLowerCase().includes('aerosol'))
@@ -160,11 +174,10 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       {faq.length > 0 && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(faqJsonLd) }} />
       )}
-      {/* BreadcrumbList JSON-LD is emitted by <Breadcrumbs> below. */}
-
       <section className="border-b border-gray-100 bg-gray-50 py-10">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs
+            structuredData={!isBlueprintArticle}
             items={[
               { name: 'Home', href: '/' },
               { name: 'Blog', href: '/blog' },
@@ -202,14 +215,14 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       <article className="py-12">
         <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:px-8">
           <div className="min-w-0">
-            <HeroContainer className="mb-8">
-              <div className={`relative overflow-hidden rounded-xl bg-gray-100 ${detail.ogImage ? 'aspect-video' : 'aspect-[1200/650]'}`}>
+            <HeroContainer className={isBlueprintArticle ? 'blueprint-figure blueprint-hero' : 'mb-8'}>
+              <div className={`relative overflow-hidden ${isBlueprintArticle ? 'blueprint-canvas' : 'rounded-xl bg-gray-100'} ${heroAspectClass}`}>
                 <OptimizedImage
                   src={post.image}
                   alt={post.imageAlt ?? detail.title}
                   fill
                   priority
-                  className="object-cover"
+                  className={isBlueprintArticle ? 'object-contain' : 'object-cover'}
                   sizes="(max-width: 1024px) 100vw, 800px"
                 />
               </div>
@@ -220,7 +233,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
             <div dangerouslySetInnerHTML={{ __html: rewriteContentImages(detail.articleHtml) }} />
 
-            {faq.length > 0 && (
+            {!isBlueprintArticle && faq.length > 0 && (
               <section className="mt-8" aria-labelledby="faq">
                 <h2 id="faq" className="mb-4 text-xl font-bold text-gray-900">FAQ</h2>
                 {faq.map(({ question, answer }) => (
@@ -232,7 +245,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
               </section>
             )}
 
-            <div className="mt-10 rounded-xl border border-green-100 bg-gradient-to-br from-green-50 to-white p-6">
+            {!isBlueprintArticle && <div className="mt-10 rounded-xl border border-green-100 bg-gradient-to-br from-green-50 to-white p-6">
               {detail.closingHtml ? (
                 <div className="prose-custom" dangerouslySetInnerHTML={{ __html: detail.closingHtml }} />
               ) : ceRohsOnly ? (
@@ -275,7 +288,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   </div>
                 </>
               )}
-            </div>
+            </div>}
             {detail.sourcesHtml && (
               <section className="prose-custom mt-8" dangerouslySetInnerHTML={{ __html: detail.sourcesHtml }} />
             )}
@@ -283,7 +296,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
           <aside className="hidden lg:block">
             <div className="sticky top-24 space-y-6">
-              {!detail.closingHtml && <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
+              {showTemplatePromo && <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
                 <div className="relative h-36 w-full">
                   <OptimizedImage
                     src="/images/banner/about-bg.jpg"
@@ -345,10 +358,11 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       <RelatedResources
         products={featuredProducts}
         posts={relatedPosts}
+        showPostDescriptions={!isBlueprintArticle}
         productHeading="Related products"
         postHeading="Related articles"
       />
-      {!detail.closingHtml && <div className="bg-slate-50 px-4 pb-12 sm:px-6 lg:px-8">
+      {showTemplatePromo && <div className="bg-slate-50 px-4 pb-12 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-7xl">
           {ceRohsOnly ? (
             <Link

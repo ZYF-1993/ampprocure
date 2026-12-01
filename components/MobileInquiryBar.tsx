@@ -7,7 +7,7 @@ export default function MobileInquiryBar() {
   return (
     <nav
       aria-label="Inquiry options"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white/95 px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur lg:hidden"
+      className="sticky bottom-0 z-40 border-t border-gray-200 bg-white/95 px-2 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur lg:hidden"
     >
       <ul className="grid grid-cols-3 gap-2">
         <li>

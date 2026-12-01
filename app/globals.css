@@ -27,6 +27,12 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (width < 64rem) {
+  html {
+    scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -1111,6 +1117,77 @@ h6 {
 .eb2m-guide .eb2m-note ul {
   list-style: disc;
   padding-inline-start: 1.125rem;
+}
+
+.blueprint-figure {
+  overflow: hidden;
+  border: 1px solid var(--color-slate-300);
+  border-radius: 0.75rem;
+  background-color: var(--color-slate-50);
+}
+
+.blueprint-hero {
+  margin-block-end: 2rem;
+}
+
+.fire-suppressor-guide .blueprint-figure {
+  margin-block: 1.5rem;
+}
+
+.blueprint-canvas {
+  background-color: #0f233c;
+}
+
+.blueprint-figure figcaption {
+  padding: 0.625rem 0.875rem;
+  color: var(--color-slate-600);
+  font-size: var(--text-sm);
+  line-height: 1.625;
+}
+
+.fire-suppressor-guide .eb2m-note {
+  border-inline-start-color: #1e3a5f;
+  background-color: var(--color-slate-50);
+}
+
+.fire-suppressor-guide .review-marker {
+  padding-inline: 0.25em;
+  border-inline-start: 2px solid #1e3a5f;
+  border-radius: 0.125rem;
+  background-color: var(--color-slate-50);
+  color: var(--color-slate-700);
+  font-weight: 600;
+  box-decoration-break: clone;
+}
+
+.fire-suppressor-guide .blog-checklist-table {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin-block: 1rem;
+  border: 1px solid var(--color-slate-200);
+  border-radius: 0.5rem;
+  background-color: var(--color-slate-50);
+}
+
+.fire-suppressor-guide .blog-checklist-table:focus-visible {
+  outline: 2px solid #1e3a5f;
+  outline-offset: 2px;
+}
+
+.fire-suppressor-guide .blog-checklist-table .eb2m-table {
+  min-inline-size: 38rem;
+}
+
+.fire-suppressor-guide .blog-checklist-table :is(th, td, code) {
+  overflow-wrap: normal;
+}
+
+@container eb2m-guide (width < 38rem) {
+  /* Keep any one column in view while scrolling two- and three-column tables. */
+  .fire-suppressor-guide .blog-checklist-table .eb2m-table:not(:has(thead th:nth-child(4))) {
+    min-inline-size: 34rem;
+    table-layout: fixed;
+  }
 }
 
 .eb2m-guide :is(.eb2m-card, .eb2m-steps) :is(h3, h4) {

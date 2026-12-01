@@ -1,5 +1,6 @@
 import { EB2M_ARTICLES } from '@/lib/eb2m-blog-articles'
 import { EB2M_PROCUREMENT_ARTICLES } from '@/lib/eb2m-procurement-blog-articles'
+import { FIRE_SUPPRESSOR_BLOG_ARTICLES } from '@/lib/fire-suppressor-blog-articles'
 
 export type BlogSection = {
   heading: string
@@ -801,7 +802,7 @@ const allPostData: readonly BlogPostSource[] = [
   ...postData,
 ]
 
-export const BLOG_POSTS: readonly BlogPost[] = allPostData.map((post) => {
+function buildBlogPost(post: BlogPostSource): BlogPost {
   const publishedAt = dateFromSource(post.publishedAt)
   const category = categoryByTag[post.tags[1]] ?? categoryByTag[post.tags[0]] ?? 'Technical Knowledge'
 
@@ -822,7 +823,14 @@ export const BLOG_POSTS: readonly BlogPost[] = allPostData.map((post) => {
     sections: post.sections ?? buildSections(post.title, post.description, post.tags),
     faq: post.faq ?? buildFaq(post.tags),
   }
-})
+}
+
+export const BLOG_POSTS: readonly BlogPost[] = allPostData.map(buildBlogPost)
+
+// The isolated preview is discoverable only through the blog index and detail route.
+export const FIRE_SUPPRESSOR_BLOG_POSTS: readonly BlogPost[] = FIRE_SUPPRESSOR_BLOG_ARTICLES.map(
+  ({ post, detail }) => buildBlogPost({ ...post, faq: detail.faq }),
+)
 
 export const BLOG_POST_COUNT = BLOG_POSTS.length
 
