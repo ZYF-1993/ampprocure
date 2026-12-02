@@ -16,7 +16,7 @@ export const metadata = buildPageMetadata({
   keywords: [...DEFAULT_KEYWORDS, ...BLOG_TAGS],
 })
 
-const posts = [...BLOG_POSTS].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+const posts = [...BLOG_POSTS].sort((a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt))
 const listingArticles = posts.map(toBlogListingArticle)
 
 const blogListJsonLd = {
