@@ -800,6 +800,7 @@ const allPostData: readonly BlogPostSource[] = [
   ...EB2M_ARTICLES.map(({ post, detail }) => ({ ...post, faq: detail.faq })),
   ...eb2mPostData,
   ...postData,
+  ...FIRE_SUPPRESSOR_BLOG_ARTICLES.map(({ post, detail }) => ({ ...post, faq: detail.faq })),
 ]
 
 function buildBlogPost(post: BlogPostSource): BlogPost {
@@ -826,11 +827,6 @@ function buildBlogPost(post: BlogPostSource): BlogPost {
 }
 
 export const BLOG_POSTS: readonly BlogPost[] = allPostData.map(buildBlogPost)
-
-// The isolated preview is discoverable only through the blog index and detail route.
-export const FIRE_SUPPRESSOR_BLOG_POSTS: readonly BlogPost[] = FIRE_SUPPRESSOR_BLOG_ARTICLES.map(
-  ({ post, detail }) => buildBlogPost({ ...post, faq: detail.faq }),
-)
 
 export const BLOG_POST_COUNT = BLOG_POSTS.length
 
