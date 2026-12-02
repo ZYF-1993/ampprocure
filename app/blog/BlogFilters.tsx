@@ -1,7 +1,7 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState, type Ref } from 'react'
 import {
   ALL_BLOG_FILTERS,
   blogFilterQuery,
@@ -13,12 +13,30 @@ import {
 import type { BlogListingArticle } from '@/lib/blog-listing-data'
 import BlogArticleGrid from './BlogArticleGrid'
 
-const chipClass = 'shrink-0 whitespace-nowrap rounded-full border font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700'
+function FilterButton({ label, count, active, onClick, buttonRef }: {
+  label: string
+  count: number
+  active: boolean
+  onClick: () => void
+  buttonRef?: Ref<HTMLButtonElement>
+}) {
+  const colors = active
+    ? 'bg-green-700 text-white focus-visible:outline-white'
+    : 'bg-white text-gray-600 hover:bg-green-50 hover:text-green-700 focus-visible:outline-green-700'
 
-function chipColors(selected: boolean) {
-  return selected
-    ? 'border-green-700 bg-green-700 text-white'
-    : 'border-gray-200 bg-white text-gray-600 hover:border-green-700 hover:text-green-700'
+  return (
+    <button
+      ref={buttonRef}
+      type="button"
+      aria-pressed={active}
+      aria-controls="blog-results"
+      className={`grid min-h-11 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-sm font-medium leading-5 focus-visible:outline-2 -outline-offset-4 lg:min-h-9 ${colors}`}
+      onClick={onClick}
+    >
+      <span>{label}</span>{' '}
+      <span className="text-xs tabular-nums">({count})</span>
+    </button>
+  )
 }
 
 function replaceFilters(filters: FilterState) {
@@ -37,92 +55,75 @@ export function BlogListing({
 }) {
   const { topicOptions, typeOptions, topicTotal, selectedType, visibleArticles } = getBlogFilterView(articles, filters)
   const allTopicButton = useRef<HTMLButtonElement>(null)
+  const [typeExpanded, setTypeExpanded] = useState(false)
+  const topics = [{ slug: null, label: 'All', count: articles.length }, ...topicOptions]
   const types = [{ slug: null, label: 'All types', count: topicTotal }, ...typeOptions]
-  const unavailableType = selectedType && !typeOptions.some(({ slug }) => slug === selectedType.slug)
 
   return (
-    <section className="pb-12 pt-5 sm:pt-6">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="space-y-2">
-          <div role="group" aria-label="Filter by product line" className="-mx-1 flex gap-2 overflow-x-auto px-1 py-1">
-            <button
-              ref={allTopicButton}
-              type="button"
-              aria-pressed={filters.topic === null}
-              aria-controls="blog-results"
-              className={`${chipClass} min-h-11 px-4 text-sm ${chipColors(filters.topic === null)}`}
-              onClick={() => onFiltersChange?.(selectBlogTopic(articles, filters, null))}
-            >
-              All ({articles.length})
-            </button>
-            {topicOptions.map(({ slug, label, count }) => (
-              <button
-                key={slug}
-                type="button"
-                aria-pressed={filters.topic === slug}
-                aria-controls="blog-results"
-                className={`${chipClass} min-h-11 px-4 text-sm ${chipColors(filters.topic === slug)}`}
-                onClick={() => onFiltersChange?.(selectBlogTopic(articles, filters, slug))}
-              >
-                {label} ({count})
-              </button>
-            ))}
-          </div>
-
-          <div role="group" aria-label="Filter by type" className="hidden flex-wrap items-center gap-2 lg:flex">
-            <span className="mr-1 text-xs font-medium text-gray-500">Type:</span>
-            {types.map(({ slug, label, count }) => (
-              <button
+    <section className="pb-12 pt-3 sm:pt-5 lg:pt-8">
+      <div className="mx-auto grid w-full max-w-7xl items-start gap-3 px-4 sm:gap-5 sm:px-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8 lg:px-8">
+        <aside aria-label="Article categories" className="min-w-0 rounded-xl border border-gray-200 bg-white p-1 sm:p-2 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto lg:p-3">
+          <div role="group" aria-label="Filter by product line" className="grid">
+            {topics.map(({ slug, label, count }) => (
+              <FilterButton
                 key={slug ?? 'all'}
-                type="button"
-                aria-pressed={filters.type === slug}
-                aria-controls="blog-results"
-                className={`${chipClass} min-h-8 px-3 text-xs ${chipColors(filters.type === slug)}`}
-                onClick={() => onFiltersChange?.({ ...filters, type: slug })}
-              >
-                {label} ({count})
-              </button>
+                label={label}
+                count={count}
+                active={filters.topic === slug}
+                buttonRef={slug === null ? allTopicButton : undefined}
+                onClick={() => onFiltersChange?.(selectBlogTopic(articles, filters, slug))}
+              />
             ))}
           </div>
 
-          <label className="flex items-center gap-2 lg:hidden">
-            <span className="text-xs font-medium text-gray-500">Type:</span>
-            <select
-              aria-controls="blog-results"
-              className="min-h-11 min-w-0 flex-1 rounded-lg border border-gray-200 bg-white px-3 text-base text-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700"
-              value={filters.type ?? ''}
-              onChange={(event) => {
-                const option = types.find(({ slug }) => (slug ?? '') === event.currentTarget.value)
-                if (option) onFiltersChange?.({ ...filters, type: option.slug })
-              }}
-            >
-              {unavailableType && <option value={selectedType.slug} hidden disabled>{selectedType.label}</option>}
-              {types.map(({ slug, label, count }) => (
-                <option key={slug ?? 'all'} value={slug ?? ''}>{label} ({count})</option>
-              ))}
-            </select>
-          </label>
-        </div>
-
-        <p role="status" aria-live="polite" aria-atomic="true" className="mb-4 mt-5 text-sm text-gray-600">
-          Showing {visibleArticles.length} articles
-        </p>
-
-        {visibleArticles.length > 0 ? <BlogArticleGrid articles={visibleArticles} /> : (
-          <div id="blog-results" className="rounded-xl border border-gray-100 px-4 py-10 text-center">
-            <p className="text-sm text-gray-600">No articles in this category yet.</p>
+          <div className="mt-1 border-t border-gray-100 pt-1 lg:mt-3 lg:pt-3">
+            <p className="mb-1 hidden px-2.5 text-xs font-medium text-gray-500 lg:block">Type:</p>
             <button
               type="button"
-              className="btn-primary mt-4 min-h-11"
-              onClick={() => {
-                allTopicButton.current?.focus()
-                onFiltersChange?.(ALL_BLOG_FILTERS)
-              }}
+              aria-controls="blog-types"
+              aria-expanded={typeExpanded}
+              className="flex min-h-11 w-full items-center justify-between gap-2 rounded-md px-2.5 text-left text-sm font-medium text-gray-600 hover:bg-green-50 hover:text-green-700 focus-visible:outline-2 -outline-offset-4 focus-visible:outline-green-700 lg:hidden"
+              onClick={() => setTypeExpanded(!typeExpanded)}
             >
-              View all articles
+              <span><span className="text-xs text-gray-500">Type:</span> {selectedType?.label ?? 'All types'} ({visibleArticles.length})</span>
+              <span aria-hidden="true" className="text-base leading-none">{typeExpanded ? '−' : '+'}</span>
             </button>
+            <div id="blog-types" role="group" aria-label="Filter by type" className={typeExpanded ? 'grid' : 'hidden lg:grid'}>
+              {types.map(({ slug, label, count }) => (
+                <FilterButton
+                  key={slug ?? 'all'}
+                  label={label}
+                  count={count}
+                  active={filters.type === slug}
+                  onClick={() => onFiltersChange?.({ ...filters, type: slug })}
+                />
+              ))}
+            </div>
           </div>
-        )}
+        </aside>
+
+        <div className="min-w-0">
+          <p role="status" aria-live="polite" aria-atomic="true" className="mb-3 text-sm text-gray-600 sm:mb-4">
+            Showing {visibleArticles.length} articles
+          </p>
+
+          {visibleArticles.length > 0 ? <BlogArticleGrid articles={visibleArticles} /> : (
+            <div id="blog-results" className="rounded-xl border border-gray-100 px-4 py-10 text-center">
+              <p className="text-sm text-gray-600">No articles in this category yet.</p>
+              <button
+                type="button"
+                className="btn-primary mt-4 min-h-11"
+                onClick={() => {
+                  allTopicButton.current?.focus()
+                  setTypeExpanded(false)
+                  onFiltersChange?.(ALL_BLOG_FILTERS)
+                }}
+              >
+                View all articles
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   )

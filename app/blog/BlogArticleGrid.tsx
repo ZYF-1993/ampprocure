@@ -13,7 +13,7 @@ function formatDate(value: string) {
 
 export default function BlogArticleGrid({ articles }: { articles: readonly BlogListingArticle[] }) {
   return (
-    <div id="blog-results" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div id="blog-results" className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
       {articles.map((post) => (
         <Link
           key={post.slug}
@@ -21,7 +21,7 @@ export default function BlogArticleGrid({ articles }: { articles: readonly BlogL
           aria-label={post.title}
           className="group flex flex-col overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
         >
-          <div className="relative h-48 w-full overflow-hidden bg-gray-100">
+          <div className="relative h-32 w-full overflow-hidden bg-gray-100 sm:h-48">
             <OptimizedImage
               src={post.image}
               alt={post.imageAlt ?? post.title}
@@ -30,10 +30,10 @@ export default function BlogArticleGrid({ articles }: { articles: readonly BlogL
               className={post.imageFit === 'contain'
                 ? 'object-contain'
                 : 'object-cover transition-transform duration-300 group-hover:scale-105'}
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 34vw, 305px"
             />
           </div>
-          <div className="flex flex-1 flex-col p-5">
+          <div className="flex flex-1 flex-col p-4 sm:p-5">
             <div className="flex flex-wrap gap-1.5">
               {post.tags.map((tag) => (
                 <span key={tag} className="rounded bg-green-50 px-2 py-0.5 text-xs font-medium text-green-700">

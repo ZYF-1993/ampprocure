@@ -45,11 +45,11 @@ export default function BlogPage() {
         }}
       />
 
-      <section className="border-b border-gray-100 bg-gray-50 py-12">
+      <section className="border-b border-gray-100 bg-gray-50 py-4 sm:py-8 lg:py-12">
         <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Blog', path: '/blog' }]} />
           <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">Technical Resources</h1>
-          <p className="mt-3 max-w-2xl text-base text-gray-500">
+          <p className="mt-2 max-w-2xl text-sm leading-5 text-gray-500 sm:mt-3 sm:text-base sm:leading-6">
             Selection guides, installation tips, and technical insights from the UPprocure engineering team.
           </p>
         </div>
