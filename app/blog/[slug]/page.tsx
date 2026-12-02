@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import RelatedResources from '@/components/RelatedResources'
 import { BLOG_DETAIL_CONTENT } from '@/lib/blog-detail-content'
-import { BLOG_POSTS, FIRE_SUPPRESSOR_BLOG_POSTS } from '@/lib/blog-posts'
+import { BLOG_POSTS } from '@/lib/blog-posts'
 import { getRelatedBlogPosts, getRelatedProductsForBlog } from '@/lib/internal-links'
 import { absoluteUrl, jsonLdScript, truncateSeoText } from '@/lib/seo'
 import { getSeoOverride } from '@/lib/seo-overrides'
@@ -27,16 +27,12 @@ function formatDate(value: string) {
 }
 
 export function generateStaticParams() {
-  return [...BLOG_POSTS, ...FIRE_SUPPRESSOR_BLOG_POSTS].map((post) => ({ slug: post.slug }))
-}
-
-function getArticlePost(slug: string) {
-  return getBlogBySlug(slug) ?? FIRE_SUPPRESSOR_BLOG_POSTS.find((post) => post.slug === slug)
+  return BLOG_POSTS.map((post) => ({ slug: post.slug }))
 }
 
 export async function generateMetadata({ params }: BlogDetailPageProps): Promise<Metadata> {
   const { slug } = await params
-  const post = getArticlePost(slug)
+  const post = getBlogBySlug(slug)
   const detail = BLOG_DETAIL_CONTENT[slug]
 
   if (!post) {
@@ -93,7 +89,7 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
 
 export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const { slug } = await params
-  const post = getArticlePost(slug)
+  const post = getBlogBySlug(slug)
   const detail = BLOG_DETAIL_CONTENT[slug]
 
   if (!post || !detail) {
