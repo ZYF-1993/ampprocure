@@ -9,7 +9,7 @@ const pushButtons = '22mm-push-buttons'
 const hotAerosol = 'hot-aerosol-fire-suppression-devices'
 const pvCombinerBoxes = 'pv-combiner-boxes'
 
-// Proposed classifications from the 34-article review table, used by /blog only.
+// Topic and category assignments used by /blog only.
 const classifications: Readonly<Record<string, { topic: BlogTopic; category?: BlogPost['category'] } | undefined>> = {
   'hot-aerosol-fire-suppression-device-form-factors-din-rail-round-square': { topic: hotAerosol, category: 'Selection Guide' },
   'hot-aerosol-fire-suppression-device-nameplate-labeling-receiving-check': { topic: hotAerosol },
@@ -45,6 +45,15 @@ const classifications: Readonly<Record<string, { topic: BlogTopic; category?: Bl
   'pv-combiner-box-buyers-checklist': { topic: pvCombinerBoxes },
   'pv-combiner-box-sourcing-china-2026': { topic: pvCombinerBoxes, category: 'Market Insight' },
   'what-is-solar-pv-combiner-box-photovoltaic-designs': { topic: pvCombinerBoxes, category: 'Technical Knowledge' },
+  'eb2m-type-a-vs-type-b-22mm-push-button-body-selection': { topic: pushButtons, category: 'Selection Guide' },
+  '22mm-push-button-ac-15-dc-13-contact-rating-guide': { topic: pushButtons, category: 'Technical Knowledge' },
+  '22mm-push-button-sample-kit-oem-private-label-evaluation': { topic: pushButtons, category: 'Application' },
+  'hot-aerosol-fire-suppression-device-passive-vs-monitored-trigger-selection': { topic: hotAerosol, category: 'Selection Guide' },
+  'hot-aerosol-fire-suppression-devices-pv-combiner-box-dc-enclosure-application': { topic: hotAerosol, category: 'Application' },
+  'hot-aerosol-fire-suppression-device-service-life-replacement-planning': { topic: hotAerosol, category: 'Maintenance' },
+  'pv-combiner-box-model-code-ha-ht-pcb-m-explained': { topic: pvCombinerBoxes, category: 'Technical Knowledge' },
+  'plastic-vs-steel-pv-combiner-box-ha-ht-pcb-m-selection': { topic: pvCombinerBoxes, category: 'Selection Guide' },
+  'pv-combiner-box-single-line-diagram-custom-quote-package': { topic: pvCombinerBoxes, category: 'Application' },
 }
 
 export function toBlogListingArticle(post: BlogPost): BlogListingArticle {
