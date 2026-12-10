@@ -44,4 +44,13 @@ export const SOLUTIONS: readonly SolutionListing[] = [
     image: '/images/solutions/metal-push-button/hero.jpg',
     imageAlt: 'Metal push buttons in 12, 16, 19, 22 and 25 mm cutouts',
   },
+  {
+    href: '/solutions/pv-dc-ac-protection',
+    title: 'PV DC/AC Protection Solutions',
+    navLabel: 'PV DC/AC Protection Solutions',
+    summary:
+      'Source pre-wired PV combiner boxes, DC/AC combiner boxes, lightning protection boxes, breaker boxes, battery combiners, solar isolator switches, and DC/AC components through UPprocure.',
+    image: '/optimized/display/images/solutions/pv-dc-ac-protection/pv-combiner-box.webp',
+    imageAlt: 'PV Combiner Box',
+  },
 ]

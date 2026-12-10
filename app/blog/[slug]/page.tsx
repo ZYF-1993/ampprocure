@@ -44,18 +44,19 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
 
   const override = getSeoOverride(`/blog/${post.slug}`)
   const metaTitle = detail?.metaTitle || post.title
-  const title = override?.title ?? (detail?.heroImageAspect ? metaTitle : truncateSeoText(metaTitle, 57))
+  const absoluteTitle = override?.title ?? (detail?.preserveMetaTitle ? metaTitle : undefined)
+  const title = absoluteTitle ?? (detail?.heroImageAspect ? metaTitle : truncateSeoText(metaTitle, 57))
   const description = override?.description ?? (detail?.description || post.description)
-  // An explicit override is the full <title>; generated titles get the site-name template.
+  // By default, generated titles get the site-name template.
   // Open Graph and Twitter use the same full title as the rendered <title>.
-  const fullTitle = override?.title ? title : `${title} | ${SITE_NAME}`
+  const fullTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`
   const socialImage = {
     url: absoluteOptimizedSrc(detail?.ogImage?.src ?? post.image),
     alt: detail?.ogImage?.alt ?? (detail?.ogImageDimensions ? post.imageAlt : undefined) ?? detail?.title ?? post.title,
   }
 
   return {
-    title: override?.title ? { absolute: title } : title,
+    title: absoluteTitle ? { absolute: title } : title,
     description,
     keywords: [...DEFAULT_KEYWORDS, ...post.tags],
     alternates: {
@@ -218,7 +219,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   alt={post.imageAlt ?? detail.title}
                   fill
                   priority
-                  className={isBlueprintArticle ? 'object-contain' : 'object-cover'}
+                  className={isBlueprintArticle || detail.heroImageFit === 'contain' ? 'object-contain' : 'object-cover'}
                   sizes="(max-width: 1024px) 100vw, 800px"
                 />
               </div>

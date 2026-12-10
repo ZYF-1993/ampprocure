@@ -3,10 +3,12 @@ import { EB2M_ARTICLES } from '@/lib/eb2m-blog-articles'
 import { EB2M_PROCUREMENT_ARTICLES } from '@/lib/eb2m-procurement-blog-articles'
 import { FIRE_SUPPRESSOR_BLOG_ARTICLES } from '@/lib/fire-suppressor-blog-articles'
 import { INQUIRY_BLOG_ARTICLES } from '@/lib/inquiry-blog-articles'
+import { PV_DC_AC_BLOG_ARTICLES } from '@/lib/pv-dc-ac-blog-articles'
 
 export type BlogDetailContent = {
   title: string
   metaTitle: string
+  preserveMetaTitle?: boolean
   description: string
   author: string
   wordCount: number
@@ -15,6 +17,7 @@ export type BlogDetailContent = {
   sourcesHtml?: string
   heroCaption?: string
   heroImageAspect?: '16:9' | '4:3'
+  heroImageFit?: 'contain'
   faq?: readonly BlogFaq[]
   relatedPostSlugs?: readonly string[]
   ogImage?: { src: string; alt: string }
@@ -59,6 +62,7 @@ export const BLOG_DETAIL_CONTENT: Readonly<Record<string, BlogDetailContent>> = 
   ...Object.fromEntries(EB2M_PROCUREMENT_ARTICLES.map(({ post, detail }) => [post.slug, detail])),
   ...Object.fromEntries(EB2M_ARTICLES.map(({ post, detail }) => [post.slug, detail])),
   ...Object.fromEntries(INQUIRY_BLOG_ARTICLES.map(({ post, detail }) => [post.slug, detail])),
+  ...Object.fromEntries(PV_DC_AC_BLOG_ARTICLES.map(({ post, detail }) => [post.slug, detail])),
   "how-to-choose-22mm-push-button-switch": {
     title: `How to Choose a 22mm Push Button Switch: Operator, Contacts, Lamp Voltage and IP Rating`,
     metaTitle: `How to Choose a 22mm Push Button Switch: Contacts & IP`,

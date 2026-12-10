@@ -25,17 +25,17 @@ const articles = [...BLOG_POSTS]
 
 // Counts in BLOG_TYPES order for the current catalog.
 const topicCounts = new Map([
-  [null, [15, 12, 9, 2, 5]],
+  [null, [16, 13, 10, 2, 5]],
   ['22mm-push-buttons', [5, 4, 5, 1, 0]],
   ['hot-aerosol-fire-suppression-devices', [5, 5, 3, 1, 2]],
-  ['pv-combiner-boxes', [5, 3, 1, 0, 3]],
+  ['pv-combiner-boxes', [6, 4, 2, 0, 3]],
 ])
 
-test('All contains 43 unique articles assigned once across the three product lines', () => {
+test('All contains 46 unique articles assigned once across the three product lines', () => {
   const all = getBlogFilterView(articles, ALL_BLOG_FILTERS)
-  assert.equal(all.visibleArticles.length, 43)
-  assert.equal(new Set(all.visibleArticles.map(({ slug }) => slug)).size, 43)
-  assert.deepEqual(all.topicOptions.map(({ count }) => count), [15, 16, 12])
+  assert.equal(all.visibleArticles.length, 46)
+  assert.equal(new Set(all.visibleArticles.map(({ slug }) => slug)).size, 46)
+  assert.deepEqual(all.topicOptions.map(({ count }) => count), [15, 16, 15])
   assert.equal(all.topicOptions.reduce((total, { count }) => total + count, 0), articles.length)
   assert.ok(articles.every(({ topic }) => topic !== undefined))
 })
