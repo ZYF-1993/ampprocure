@@ -1,6 +1,7 @@
 import { EB2M_ARTICLES } from '@/lib/eb2m-blog-articles'
 import { EB2M_PROCUREMENT_ARTICLES } from '@/lib/eb2m-procurement-blog-articles'
 import { FIRE_SUPPRESSOR_BLOG_ARTICLES } from '@/lib/fire-suppressor-blog-articles'
+import { INQUIRY_BLOG_ARTICLES } from '@/lib/inquiry-blog-articles'
 
 export type BlogSection = {
   heading: string
@@ -166,6 +167,7 @@ type BlogPostSource = {
   slug: string
   title: string
   description: string
+  category?: BlogPost['category']
   tags: readonly string[]
   image: string
   imageAlt?: string
@@ -801,11 +803,12 @@ const allPostData: readonly BlogPostSource[] = [
   ...eb2mPostData,
   ...postData,
   ...FIRE_SUPPRESSOR_BLOG_ARTICLES.map(({ post, detail }) => ({ ...post, faq: detail.faq })),
+  ...INQUIRY_BLOG_ARTICLES.map(({ post }) => post),
 ]
 
 function buildBlogPost(post: BlogPostSource): BlogPost {
   const publishedAt = dateFromSource(post.publishedAt)
-  const category = categoryByTag[post.tags[1]] ?? categoryByTag[post.tags[0]] ?? 'Technical Knowledge'
+  const category = post.category ?? categoryByTag[post.tags[1]] ?? categoryByTag[post.tags[0]] ?? 'Technical Knowledge'
 
   return {
     path: `/blog/${post.slug}`,
