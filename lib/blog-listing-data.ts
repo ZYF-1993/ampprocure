@@ -54,6 +54,9 @@ const classifications: Readonly<Record<string, { topic: BlogTopic; category?: Bl
   'pv-combiner-box-model-code-ha-ht-pcb-m-explained': { topic: pvCombinerBoxes, category: 'Technical Knowledge' },
   'plastic-vs-steel-pv-combiner-box-ha-ht-pcb-m-selection': { topic: pvCombinerBoxes, category: 'Selection Guide' },
   'pv-combiner-box-single-line-diagram-custom-quote-package': { topic: pvCombinerBoxes, category: 'Application' },
+  'pv-combiner-vs-lightning-protection-vs-circuit-breaker-box': { topic: pvCombinerBoxes },
+  'dc-ac-combiner-box-single-enclosure-guide': { topic: pvCombinerBoxes },
+  'battery-combiner-box-and-solar-isolator-switch-storage-guide': { topic: pvCombinerBoxes },
 }
 
 export function toBlogListingArticle(post: BlogPost): BlogListingArticle {
